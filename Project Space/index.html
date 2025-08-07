@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - SkillSwap Pro</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <div class="logo">SkillSwap Pro</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Discover</a>
+      <a href="./My Roadmap.html">My Roadmaps</a>
+      <a href="#">Career Tools</a>
+      <a href="#">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Learn. Exchange. Get Hired.</h1>
+      <p>Showcase your skills, connect with mentors, and use AI-powered tools to prepare for your career.</p>
+      <button class="button">Get Started</button>
+    </div>
+    <img src="NULL" alt="Skill exchange illustration"/>
+  </section>
+
+  <section class="sections">
+    <div class="card">
+      <h2>User Portfolio System</h2>
+      <ul>
+        <li>Skill badges (offered & acquired)</li>
+        <li>Project showcases</li>
+        <li>Resume upload</li>
+        <li>Auto-generated “Skill Cards”</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Job Platform Integration</h2>
+      <ul>
+        <li>LinkedIn, Naukri, Internshala APIs</li>
+        <li>Skill-tag-based job redirection</li>
+        <li>Smart “Apply Now” links</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Career Guidelines Hub</h2>
+      <ul>
+        <li>Roadmaps & tutorials</li>
+        <li>Resume tips, interview prep</li>
+        <li>AI career assistant</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Smart Match + Tracker</h2>
+      <ul>
+        <li>Peer-to-peer skill exchange</li>
+        <li>Skill goal setting</li>
+        <li>Progress dashboard</li>
+      </ul>
+    </div>
+  </section>
+
+  <select id="themeSelector" onchange="switchTheme(this.value)">
+    <option value="stormy">Stormy Morning</option>
+    <option value="quiet">Quiet Luxury</option>
+    <option value="yacht">Yacht Club</option>
+    <option value="midnight">Midnight Tech</option>
+    <option value="sunset">Sunset Modern</option>
+    <option value="retro">Retro Neon</option>
+    <option value="pastel">Pastel Bloom</option>
+    <option value="aqua">Aqua Pulse</option>
+    <option value="sand">Sandy Dune</option>
+    <option value="nature">Nature Green</option>
+    <option value="graphite">Graphite Pro</option>
+    <option value="rose">Rose Gold Luxe</option>
+    <option value="cyber">Cyber Grid</option>
+    <option value="wave">Ocean Wave</option>
+    <option value="crystal">Crystal Frost</option>
+    <option value="vibrant">Vibrant Pop</option>
+    <option value="shadow">Shadow Purple</option>
+    <option value="mint">Mint Fresh</option>
+    <option value="berry">Berry Punch</option>
+    <option value="neon">Neon Night</option>
+    <option value="blossom">Cherry Blossom</option>
+<option value="deepsea">Deep Sea Blue</option>
+<option value="zen">Zen Garden</option>
+<option value="lava">Lava Burst</option>
+<option value="nord">Nord Dark</option>
+<option value="dusk">Digital Dusk</option>
+<option value="steel">Steel Storm</option>
+<option value="amber">Amber Glow</option>
+<option value="pearl">Pearl White</option>
+<option value="carbon">Carbon Black</option>
+
+  </select>
+
+  <script>
+    const themes = {
+      stormy: {
+        '--bg-main': '#ECEFF4',
+        '--text-primary': '#3C4A5D',
+        '--accent': '#747C92',
+        '--header-bg': '#2E2F3E',
+        '--button-bg': '#747C92',
+        '--button-text': '#FFFFFF',
+        '--card-bg': '#FFFFFF'
+      },
+      quiet: {
+        '--bg-main': '#FAF8F6',
+        '--text-primary': '#2E2E2E',
+        '--accent': '#C1A261',
+        '--header-bg': '#FFFFFF',
+        '--button-bg': '#2E2E2E',
+        '--button-text': '#FFFFFF',
+        '--card-bg': '#FFFFFF'
+      },
+      yacht: {
+        '--bg-main': '#fdf8f3',
+        '--text-primary': '#002244',
+        '--accent': '#68aef5',
+        '--header-bg': '#FFFFFF',
+        '--button-bg': '#006d77',
+        '--button-text': '#FFFFFF',
+        '--card-bg': '#FFFFFF'
+      },
+      midnight: {
+        '--bg-main': '#0D1117',
+        '--text-primary': '#C9D1D9',
+        '--accent': '#58A6FF', 
+        '--header-bg': '#161B22',
+        '--button-bg': '#238636',
+        '--button-text': '#FFFFFF',
+        '--card-bg': '#161B22'
+      },
+      sunset: {
+        '--bg-main': '#fff0e6',
+        '--text-primary': '#4B2E2E',
+        '--accent': '#FF6363',
+        '--header-bg': '#ffe6d5',
+        '--button-bg': '#FF6363',
+        '--button-text': '#fff',
+        '--card-bg': '#fff'
+      },
+      retro: {
+        '--bg-main': '#282c34',
+        '--text-primary': '#f8f8f2',
+        '--accent': '#f92672',
+        '--header-bg': '#21252b',
+        '--button-bg': '#f92672',
+        '--button-text': '#fff',
+        '--card-bg': '#2c313a'
+      },
+      pastel: {
+        '--bg-main': '#fef6fb',
+        '--text-primary': '#6e6b7b',
+        '--accent': '#f4b6c2',
+        '--header-bg': '#fff',
+        '--button-bg': '#f4b6c2',
+        '--button-text': '#fff',
+        '--card-bg': '#fff'
+      },
+      aqua: {
+        '--bg-main': '#e0f7fa',
+        '--text-primary': '#006064',
+        '--accent': '#00acc1',
+        '--header-bg': '#b2ebf2',
+        '--button-bg': '#00acc1',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      sand: {
+        '--bg-main': '#fef9f1',
+        '--text-primary': '#6d4c41',
+        '--accent': '#d7ccc8',
+        '--header-bg': '#fff8e1',
+        '--button-bg': '#bcaaa4',
+        '--button-text': '#fff',
+        '--card-bg': '#fff'
+      },
+      nature: {
+        '--bg-main': '#edf7ed',
+        '--text-primary': '#1b5e20',
+        '--accent': '#66bb6a',
+        '--header-bg': '#c8e6c9',
+        '--button-bg': '#388e3c',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      graphite: {
+        '--bg-main': '#1c1c1e',
+        '--text-primary': '#d1d1d6',
+        '--accent': '#5e5e5e',
+        '--header-bg': '#2c2c2e',
+        '--button-bg': '#3a3a3c',
+        '--button-text': '#fff',
+        '--card-bg': '#2c2c2e'
+      },
+      rose: {
+        '--bg-main': '#f8f1f2',
+        '--text-primary': '#6f4e51',
+        '--accent': '#e3a3b3',
+        '--header-bg': '#fce4ec',
+        '--button-bg': '#d81b60',
+        '--button-text': '#fff',
+        '--card-bg': '#fff'
+      },
+      cyber: {
+        '--bg-main': '#121212',
+        '--text-primary': '#0ff0fc',
+        '--accent': '#ff00ff',
+        '--header-bg': '#1f1f1f',
+        '--button-bg': '#0ff0fc',
+        '--button-text': '#000',
+        '--card-bg': '#1f1f1f'
+      },
+      wave: {
+        '--bg-main': '#e0f2f1',
+        '--text-primary': '#004d40',
+        '--accent': '#26a69a',
+        '--header-bg': '#b2dfdb',
+        '--button-bg': '#00897b',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      crystal: {
+        '--bg-main': '#f0faff',
+        '--text-primary': '#26547c',
+        '--accent': '#06aed5',
+        '--header-bg': '#e0f7fa',
+        '--button-bg': '#06aed5',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      vibrant: {
+        '--bg-main': '#fffbe6',
+        '--text-primary': '#ff4d4f',
+        '--accent': '#ffa940',
+        '--header-bg': '#fff1b8',
+        '--button-bg': '#ff7875',
+        '--button-text': '#000',
+        '--card-bg': '#ffffff'
+      },
+      shadow: {
+        '--bg-main': '#1a1a2e',
+        '--text-primary': '#e94560',
+        '--accent': '#53354a',
+        '--header-bg': '#16213e',
+        '--button-bg': '#e94560',
+        '--button-text': '#fff',
+        '--card-bg': '#0f3460'
+      },
+      mint: {
+        '--bg-main': '#f0fff4',
+        '--text-primary': '#2f855a',
+        '--accent': '#68d391',
+        '--header-bg': '#c6f6d5',
+        '--button-bg': '#38a169',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      berry: {
+        '--bg-main': '#fff0f6',
+        '--text-primary': '#9d174d',
+        '--accent': '#f472b6',
+        '--header-bg': '#fce7f3',
+        '--button-bg': '#db2777',
+        '--button-text': '#fff',
+        '--card-bg': '#ffffff'
+      },
+      neon: {
+        '--bg-main': '#000000',
+        '--text-primary': '#39ff14',
+        '--accent': '#00d9ff',
+        '--header-bg': '#0a0a0a',
+        '--button-bg': '#00ffea',
+        '--button-text': '#000',
+        '--card-bg': '#1a1a1a'
+      },
+      blossom: {
+  '--bg-main': '#fff0f5',
+  '--text-primary': '#b03060',
+  '--accent': '#ff69b4',
+  '--header-bg': '#ffe4e1',
+  '--button-bg': '#ff1493',
+  '--button-text': '#fff',
+  '--card-bg': '#fff0f5'
+},
+deepsea: {
+  '--bg-main': '#0a192f',
+  '--text-primary': '#64ffda',
+  '--accent': '#112240',
+  '--header-bg': '#172a45',
+  '--button-bg': '#64ffda',
+  '--button-text': '#000',
+  '--card-bg': '#112240'
+},
+zen: {
+  '--bg-main': '#f7fdfc',
+  '--text-primary': '#00695c',
+  '--accent': '#80cbc4',
+  '--header-bg': '#b2dfdb',
+  '--button-bg': '#26a69a',
+  '--button-text': '#fff',
+  '--card-bg': '#ffffff'
+},
+lava: {
+  '--bg-main': '#2e0f0f',
+  '--text-primary': '#ff6b6b',
+  '--accent': '#ff4757',
+  '--header-bg': '#3b0a0a',
+  '--button-bg': '#ff6b6b',
+  '--button-text': '#fff',
+  '--card-bg': '#401010'
+},
+nord: {
+  '--bg-main': '#2e3440',
+  '--text-primary': '#d8dee9',
+  '--accent': '#81a1c1',
+  '--header-bg': '#3b4252',
+  '--button-bg': '#88c0d0',
+  '--button-text': '#2e3440',
+  '--card-bg': '#434c5e'
+},
+dusk: {
+  '--bg-main': '#1f1c2c',
+  '--text-primary': '#f3e8ff',
+  '--accent': '#a78bfa',
+  '--header-bg': '#2a2139',
+  '--button-bg': '#c084fc',
+  '--button-text': '#fff',
+  '--card-bg': '#2e2643'
+},
+steel: {
+  '--bg-main': '#2c3e50',
+  '--text-primary': '#ecf0f1',
+  '--accent': '#95a5a6',
+  '--header-bg': '#34495e',
+  '--button-bg': '#7f8c8d',
+  '--button-text': '#fff',
+  '--card-bg': '#3b4b5b'
+},
+amber: {
+  '--bg-main': '#fff8e1',
+  '--text-primary': '#ff6f00',
+  '--accent': '#ffa000',
+  '--header-bg': '#ffe082',
+  '--button-bg': '#ffb300',
+  '--button-text': '#fff',
+  '--card-bg': '#fffde7'
+},
+pearl: {
+  '--bg-main': '#fdfdfd',
+  '--text-primary': '#2c2c2c',
+  '--accent': '#e0e0e0',
+  '--header-bg': '#ffffff',
+  '--button-bg': '#bdbdbd',
+  '--button-text': '#000',
+  '--card-bg': '#ffffff'
+},
+carbon: {
+  '--bg-main': '#121212',
+  '--text-primary': '#e0e0e0',
+  '--accent': '#444444',
+  '--header-bg': '#1c1c1c',
+  '--button-bg': '#333333',
+  '--button-text': '#fff',
+  '--card-bg': '#1a1a1a'
+}
+
+    };
+
+    function switchTheme(name) {
+      const theme = themes[name];
+      for (const key in theme) {
+        document.documentElement.style.setProperty(key, theme[key]);
+      }
+    }
+
+    window.onload = () => switchTheme("stormy");
+  </script>
+
+  <footer>
+    &copy; 2025 SkillSwap Pro. All rights reserved.
+  </footer>
+  <script src="particle.js"></script>
+</body>
+</html>

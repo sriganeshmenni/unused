@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - SkillSwap Pro</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <div class="logo">SkillSwap Pro</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Discover</a>
+      <a href="./My Roadmap.html">My Roadmaps</a>
+      <a href="#">Career Tools</a>
+      <a href="#">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Learn. Exchange. Get Hired.</h1>
+      <p>Showcase your skills, connect with mentors, and use AI-powered tools to prepare for your career.</p>
+      <button class="button">Get Started</button>
+    </div>
+    <img src="infi.png" alt="Skill exchange illustration"/>
+  </section>
+
+  <section class="sections">
+    <div class="card">
+      <h2>User Portfolio System</h2>
+      <ul>
+        <li>Skill badges (offered & acquired)</li>
+        <li>Project showcases</li>
+        <li>Resume upload</li>
+        <li>Auto-generated “Skill Cards”</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Job Platform Integration</h2>
+      <ul>
+        <li>LinkedIn, Naukri, Internshala APIs</li>
+        <li>Skill-tag-based job redirection</li>
+        <li>Smart “Apply Now” links</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Career Guidelines Hub</h2>
+      <ul>
+        <li>Roadmaps & tutorials</li>
+        <li>Resume tips, interview prep</li>
+        <li>AI career assistant</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Smart Match + Tracker</h2>
+      <ul>
+        <li>Peer-to-peer skill exchange</li>
+        <li>Skill goal setting</li>
+        <li>Progress dashboard</li>
+      </ul>
+    </div>
+
+    
+    <div class="card">
+      <h2>Peer-to-Peer Classes</h2>
+      <ul>
+        <li>Direct skill exchange between users</li>
+        <li>Set availability and slots</li>
+        <li>Real-time chat & feedback</li>
+        <li>Collaborative learning sessions</li>
+      </ul>
+    </div>
+
+    
+    <div class="card">
+      <h2>One-to-Many Mentorship</h2>
+      <ul>
+        <li>Mentors can host topic-based classes</li>
+        <li>Multiple learners can join</li>
+        <li>Session scheduling with AI reminders</li>
+        <li>Follow-up material & Q&A</li>
+      </ul>
+    </div>
+  </section>
+
+  <select id="themeSelector" onchange="switchTheme(this.value)">
+    <option value="stormy">Stormy Morning</option>
+    <option value="quiet">Quiet Luxury</option>
+    <option value="yacht">Yacht Club</option>
+   
+    <option value="futurewave">Future Wave</option> 
+  </select>
+
+  <footer>
+    &copy; 2025 SkillSwap Pro. All rights reserved.
+  </footer>
+
+  <script>
+    const themes = {
+      stormy: {
+        '--bg-main': '#1a1a1a',
+        '--text-primary': '#ffffff',
+        '--accent': '#ff5722',
+        '--header-bg': '#333333',
+        '--button-bg': '#ff5722',
+        '--button-text': '#ffffff',
+        '--card-bg': '#262626'
+      },
+      quiet: {
+        '--bg-main': '#f5f5f5',
+        '--text-primary': '#333333',
+        '--accent': '#8e44ad',
+        '--header-bg': '#ffffff',
+        '--button-bg': '#8e44ad',
+        '--button-text': '#ffffff',
+        '--card-bg': '#ffffff'
+      },
+      yacht: {
+        '--bg-main': '#e0f7fa',
+        '--text-primary': '#004d40',
+        '--accent': '#ff9800',
+        '--header-bg': '#b2ebf2',
+        '--button-bg': '#ff9800',
+        '--button-text': '#004d40',
+        '--card-bg': '#ffffff'
+      },
+      futurewave: {
+        '--bg-main': '#0b0f1c',
+        '--text-primary': '#00e0ff',
+        '--accent': '#ff00c8',
+        '--header-bg': '#131a2b',
+        '--button-bg': '#00e0ff',
+        '--button-text': '#0b0f1c',
+        '--card-bg': '#1e263b'
+      }
+    };
+
+    function switchTheme(name) {
+      const theme = themes[name];
+      for (const key in theme) {
+        document.documentElement.style.setProperty(key, theme[key]);
+      }
+    }
+
+    window.onload = () => switchTheme("futurewave");
+  </script>
+</body>
+</html>
